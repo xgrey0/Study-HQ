@@ -1,0 +1,913 @@
+# PROJECT: STUDY HQ — PERSONAL ACADEMIC COMMAND CENTER
+
+Act as a senior full-stack software engineer, UI/UX designer, database architect, QA engineer, and security-conscious developer.
+
+Build a complete, functional, responsive academic productivity web application called **Study HQ**. This is my personal system for managing university courses, exams, assignments, study sessions, notes, deadlines, and academic progress.
+
+I am a computer science student. I will eventually download the complete source code, open it in Visual Studio Code, and continue modifying it myself. I am a beginner-to-intermediate programmer, so keep the code organized, readable, modular, and documented.
+
+**Do not build just a visual prototype. Build a real application with working features, persistent data, authentication, database operations, validation, calculations, and responsive layouts.**
+
+Do not stop after producing a plan or mockup. Implement the application, run it, inspect it, test its important workflows, and fix errors before considering it complete.
+
+---
+
+## 1. CORE REQUIREMENTS
+
+The application must:
+
+1. Work on my Windows laptop and my iPhone 8 Plus.
+2. Use the same account and synchronize my information across both devices.
+3. Save all important information persistently in a real database.
+4. Support creating, viewing, editing, completing, searching, filtering, and deleting records.
+5. Calculate task statistics, exam countdowns, topic progress, study time, and other metrics from real stored data.
+6. Have an installable Progressive Web App (PWA) experience so I can add it to my iPhone Home Screen.
+7. Have a responsive interface optimized for both desktop and mobile.
+8. Support appropriate loading, empty, success, validation, and error states.
+9. Allow me to export and restore my data using backup files.
+10. Include a complete source-code project and clear setup and deployment instructions.
+
+Use sensible defaults when details are unspecified. Do not repeatedly ask me to make minor decisions.
+
+## 2. TECHNICAL ARCHITECTURE
+
+Use a modern, maintainable full-stack architecture.
+
+Preferred technologies:
+
+- Frontend: React and TypeScript.
+- Styling: modern CSS, CSS variables, and reusable responsive components.
+- Icons: Lucide or another consistent icon library.
+- Backend and database: Firebase Authentication and Cloud Firestore.
+- Hosting: a suitable HTTPS hosting solution compatible with the generated project.
+- PWA: Web App Manifest and service worker.
+- Testing: appropriate unit tests and browser-level tests for critical workflows.
+
+If the development environment provides an integrated backend or recommends a compatible alternative, use it only if it supports secure authentication, persistent cloud storage, and cross-device synchronization.
+
+For Google AI Studio, use its Firebase integration where available. Enable Firebase Authentication and Cloud Firestore, and generate appropriate Firestore Security Rules.
+
+For Claude, implement the same architecture using the available coding environment and tools. If Firebase requires manual setup, generate all required configuration files and explain the necessary steps.
+
+Do not use localStorage as the primary database. It may be used for harmless preferences, temporary UI state, or non-sensitive caching, but the main application data must be stored in the cloud.
+
+Use server-side environment variables for server secrets. Never expose private API keys, service-account credentials, or administrative database credentials in client-side code.
+
+Keep the application usable if a network request fails. Display a meaningful error and provide a retry mechanism instead of silently losing user input.
+
+## 3. AUTHENTICATION AND PRIVACY
+
+This application is intended for one personal user, not a public social platform.
+
+Implement a secure sign-in flow with Firebase Authentication. Prefer email and password authentication, with password reset support. Google sign-in may be included if configured correctly.
+
+Requirements:
+
+- Create an account and sign in.
+- Sign out.
+- Restore access using a password-reset flow.
+- Preserve the authenticated session appropriately.
+- Show a useful loading screen while authentication is being checked.
+- Protect private pages from unauthenticated access.
+- Associate every record with its authenticated owner.
+- Prevent one account from reading, editing, or deleting another account's records.
+- Use restrictive Firestore Security Rules and validate access on the server where applicable.
+- Never rely on hiding frontend buttons as a security mechanism.
+
+If the app is intended for one user, do not create public user directories, social feeds, shared leaderboards, or public access to personal records.
+
+Document how to restrict registration after I create my account if I decide to make the app private.
+
+## 4. VISUAL DESIGN AND EXPERIENCE
+
+Build a polished, modern academic dashboard. The initial design should be dark, calm, elegant, and comfortable for long study sessions. I will customize the colors and styling later.
+
+Design direction:
+
+- Midnight navy and charcoal surfaces.
+- Muted violet and soft teal accents.
+- Clear typography and readable contrast.
+- Rounded cards, subtle borders, restrained shadows, and consistent spacing.
+- A clean visual hierarchy with generous breathing room.
+- Smooth, subtle transitions without distracting animations.
+- Consistent Lucide icons.
+- Professional charts and progress indicators.
+- No excessive gradients, clutter, unnecessary decoration, or giant empty hero sections.
+
+Implement a complete theme system with:
+
+- Dark mode.
+- Light mode.
+- A theme toggle.
+- Several configurable accent colors.
+- Persistent theme preferences.
+
+Use CSS variables and centralized design tokens so I can easily change the entire visual style later.
+
+### Desktop layout
+
+Use a fixed or collapsible left sidebar containing the application navigation. The main workspace should use the available screen width without becoming excessively stretched.
+
+The top bar should contain the current page title, relevant actions, and a quick-add control.
+
+### Mobile layout
+
+On my iPhone 8 Plus, the interface must be genuinely usable, not simply a shrunk desktop page.
+
+Implement:
+
+- A compact mobile header.
+- A bottom navigation bar or an equally practical mobile navigation system.
+- Touch-friendly controls, preferably around 44 CSS pixels in size.
+- Responsive cards, forms, charts, and calendar cells.
+- Mobile-friendly date and time inputs.
+- Proper handling of the on-screen keyboard and safe-area insets.
+- No horizontal overflow.
+- No controls that require hover to become visible.
+- Readable text and practical tap targets.
+- Scrollable content that does not conflict with the navigation bar.
+
+Test at a viewport approximately 375–414 CSS pixels wide and at a typical laptop resolution.
+
+Avoid features that depend on the newest iOS APIs. The app must work in a compatible Safari version on the iPhone 8 Plus.
+
+## 5. MAIN NAVIGATION
+
+Create these primary sections:
+
+1. Dashboard
+2. Task Navigator
+3. Calendar
+4. Courses and Semester
+5. Exam Center
+6. Revision Engine
+7. Focus Room
+8. Knowledge Vault
+9. Progress and Analytics
+10. Weekly Reset
+11. Settings and Backups
+
+Keep navigation consistent throughout the application.
+
+Each section must have a meaningful empty state and working primary actions.
+
+---
+
+## 6. DASHBOARD
+
+The dashboard should answer three questions immediately:
+
+- What requires my attention?
+- What is coming up?
+- What should I work on next?
+
+Include the following components.
+
+### Summary cards
+
+- Open tasks.
+- Overdue tasks.
+- Next upcoming exam and countdown.
+- Upcoming deadlines.
+- Topics marked confident.
+- Study time today.
+- Study time this week.
+- Overall course progress, where meaningful.
+
+All figures must be calculated from actual database records. Do not hardcode example values into the live dashboard.
+
+### Today's priorities
+
+Show relevant tasks ordered using a sensible combination of:
+
+- Overdue status.
+- Deadline proximity.
+- Priority.
+- Estimated duration.
+- Task status.
+
+Allow me to complete a task, edit it, or open its details directly from the dashboard.
+
+### Upcoming items
+
+Combine upcoming exams, calendar events, and task deadlines in chronological order. Clearly distinguish their types.
+
+### Course progress
+
+Show current courses with progress bars and shortcuts to their course pages.
+
+### Quick actions
+
+Provide working actions for:
+
+- Add task.
+- Add exam.
+- Add calendar event.
+- Add course.
+- Add note.
+- Start focus session.
+
+The dashboard must update after relevant data changes without requiring a page refresh.
+
+---
+
+## 7. TASK NAVIGATOR
+
+Build a complete task management system.
+
+### Task fields
+
+Each task should support:
+
+- Title.
+- Description.
+- Course association, if applicable.
+- Category.
+- Creation date.
+- Due date.
+- Optional due time.
+- Priority: low, medium, high.
+- Status: not started, in progress, completed.
+- Estimated duration.
+- Actual time spent, when available.
+- Energy required: low, medium, high.
+- Optional subtasks.
+- Optional tags.
+- Optional recurring schedule.
+- Completion timestamp.
+- Optional notes or reference links.
+
+### Required functionality
+
+- Create, edit, view, complete, reopen, and delete tasks.
+- Search tasks by title and description.
+- Filter by course, category, priority, status, and date range.
+- Sort by deadline, priority, creation date, or title.
+- Group tasks by status, course, or deadline.
+- Show overdue tasks distinctly.
+- Show completed tasks without mixing them confusingly with open tasks.
+- Confirm destructive actions.
+- Support bulk completion and bulk deletion with confirmation.
+- Allow a task to be linked to a course or exam topic.
+
+### Smart task selection
+
+Create an optional task recommendation panel.
+
+Let me select:
+
+- Available study time.
+- Current energy level.
+- A preferred course, if any.
+
+Recommend tasks that fit the available time and energy, while prioritizing urgent deadlines.
+
+Use transparent rules, not an unexplained or fake AI recommendation engine.
+
+For example, if I have 30 minutes and low energy, suggest a short revision task instead of a difficult two-hour programming assignment.
+
+---
+
+## 8. CALENDAR
+
+Build a functional calendar integrated with tasks, exams, courses, and events.
+
+### Views
+
+- Month.
+- Week.
+- Day.
+- Agenda or upcoming-list view.
+
+### Calendar events
+
+Each event should support:
+
+- Title.
+- Date.
+- Start time.
+- End time.
+- Event type.
+- Course association.
+- Location or meeting link, if relevant.
+- Notes.
+- Optional recurrence.
+
+Event types should include:
+
+- University class.
+- Exam.
+- Assignment deadline.
+- Study session.
+- Personal event.
+- Other.
+
+### Functionality
+
+- Navigate between dates and months.
+- Return to today.
+- Select a date and view its events and deadlines.
+- Create, edit, and delete events.
+- Show tasks and exams on their corresponding dates.
+- Distinguish item types visually.
+- Avoid creating duplicate events when saving or editing.
+- Validate dates and times.
+- Handle recurring events without generating duplicates.
+- Support local time correctly.
+
+Changes to an event, task, or exam must be reflected consistently wherever that record appears.
+
+Do not invent a university timetable. Allow me to enter my own classes and schedules.
+
+---
+
+## 9. COURSES AND SEMESTER MANAGEMENT
+
+Allow me to manage multiple semesters and courses.
+
+### Semester
+
+Each semester should support:
+
+- Name.
+- Academic year.
+- Start and end dates.
+- Active or archived status.
+- Associated courses.
+
+### Course fields
+
+- Course name.
+- Course code.
+- Instructor, optional.
+- Credits.
+- Description.
+- Color.
+- Current progress.
+- Optional grading scheme.
+- Optional target grade.
+- Course status.
+
+### Course detail page
+
+Each course should contain tabs or organized sections for:
+
+- Overview.
+- Tasks and assignments.
+- Lecture materials and topic lists.
+- Exams.
+- Notes.
+- Revision progress.
+- Study sessions.
+- Grades, if entered.
+
+Show the course's upcoming deadlines and open tasks.
+
+Course progress should be calculated from clearly defined criteria. Allow manual progress only as an explicitly labeled override, if implemented.
+
+### Grades
+
+Where grading is configured, allow me to enter assessment names, earned marks, maximum marks, and weights.
+
+Calculate weighted averages correctly when the required information is available. Handle missing marks and incomplete assessments transparently.
+
+Never assume that every course uses the same grading formula.
+
+---
+
+## 10. EXAM CENTER
+
+This is one of the most important features.
+
+Each exam should have a dedicated preparation workspace.
+
+### Exam details
+
+- Exam name.
+- Course.
+- Date and optional time.
+- Exam type.
+- Total marks, optional.
+- Target marks, optional.
+- Notes.
+- Exam status.
+
+### Syllabus checklist
+
+Let me add syllabus topics manually or paste a list of topics.
+
+Each topic should support:
+
+- Topic name.
+- Description.
+- Status: not started, learning, needs review, confident.
+- Difficulty.
+- Estimated study duration.
+- Actual study duration, when tracked.
+- Personal notes.
+- Linked revision sessions.
+
+Provide a checklist where I can update topic statuses individually.
+
+### Exam calculations
+
+Calculate and display:
+
+- Days remaining.
+- Total syllabus topics.
+- Topics not started.
+- Topics being learned.
+- Topics needing review.
+- Topics marked confident.
+- Percentage of topics completed.
+- Percentage of topics marked confident.
+- Estimated remaining preparation time.
+
+Clearly distinguish “completed” from “confident.” Reading a topic once does not automatically mean I know it.
+
+If an exam date passes, mark it as past rather than displaying a negative countdown.
+
+### Exam preparation plan
+
+Allow me to generate a draft study plan based on:
+
+- Exam date.
+- Remaining syllabus.
+- Estimated topic durations.
+- Available study time.
+- Other deadlines.
+
+Do not schedule impossible amounts of work into one day.
+
+The plan must be editable and should create or update actual tasks only after I confirm it. Avoid creating duplicate tasks when a plan is regenerated.
+
+---
+
+## 11. REVISION ENGINE
+
+Implement spaced repetition for university topics.
+
+Each revision item should be associated with a course and optionally an exam.
+
+Allow me to mark a topic as:
+
+- Again.
+- Difficult.
+- Good.
+- Easy.
+
+Use a documented, deterministic scheduling algorithm to determine the next review date. A simplified SM-2-inspired algorithm is acceptable if its behavior is clearly explained.
+
+Store:
+
+- Last reviewed date.
+- Review count.
+- Current interval.
+- Difficulty or ease value.
+- Next review date.
+- Review history.
+- Optional confidence rating.
+
+### Revision dashboard
+
+Show:
+
+- Reviews due today.
+- Overdue reviews.
+- Upcoming reviews.
+- Reviews completed this week.
+- Topics repeatedly marked difficult.
+
+Provide a focused review session where I can inspect the topic, reveal my own notes or answer, assess recall, and schedule the next review.
+
+Never mark a topic confident merely because its review date has arrived.
+
+Keep the algorithm understandable and test the date calculations carefully.
+
+---
+
+## 12. FOCUS ROOM
+
+Build a functional study timer.
+
+### Timer modes
+
+- Focus: 25 minutes.
+- Short break: 5 minutes.
+- Long break: 15 minutes.
+- Custom duration.
+
+Allow me to start, pause, resume, reset, and complete a session.
+
+### Session logging
+
+When a focus session is completed, save:
+
+- Start time.
+- End time.
+- Duration.
+- Course.
+- Related task or topic, optional.
+- Session type.
+- Notes, optional.
+
+Do not count paused time as active study time.
+
+Handle timer state sensibly when navigating between pages or refreshing the application. If a page reloads during a running session, calculate remaining time from saved timestamps rather than incorrectly restarting the timer.
+
+Do not rely exclusively on JavaScript intervals to determine elapsed time.
+
+### Session history
+
+Show recent sessions and totals for today and this week.
+
+Calculate focus statistics from saved session records. Avoid double-counting completed sessions.
+
+---
+
+## 13. KNOWLEDGE VAULT
+
+Create a searchable personal knowledge base.
+
+Each note should support:
+
+- Title.
+- Rich or structured text content.
+- Course association.
+- Topic association, optional.
+- Tags.
+- Created date.
+- Updated date.
+- Optional reference URLs.
+
+Support:
+
+- Create, edit, and delete notes.
+- Search titles and content.
+- Filter by course and tag.
+- Sort by recently updated.
+- Link notes to tasks, exam topics, and revision items.
+- Copy note content.
+- Open saved reference links.
+
+A simple, reliable editor is preferable to an elaborate editor that loses data.
+
+Autosave must have visible save status and must not overwrite newer content silently.
+
+---
+
+## 14. PROGRESS AND ANALYTICS
+
+Create a useful analytics section with charts and summaries based on real records.
+
+Include:
+
+- Tasks completed by week.
+- Study minutes by day.
+- Study time by course.
+- Revision completion.
+- Exam topic confidence.
+- Upcoming workload.
+- Overdue task trends.
+- Course progress.
+
+Allow date-range filtering where practical.
+
+Use a suitable chart library with responsive layouts and accessible labels.
+
+### Calculation rules
+
+- Exclude deleted records.
+- Do not count incomplete timer sessions as completed study sessions.
+- Do not treat a missing grade as zero unless the grading rules explicitly require it.
+- Avoid double-counting recurring or linked records.
+- Use the user's local dates when grouping daily study activity.
+- Show empty states when there is insufficient data.
+- Label estimates and actual values separately.
+
+Do not fabricate data to make the charts look impressive.
+
+---
+
+## 15. WEEKLY RESET
+
+Build a weekly planning and reflection page.
+
+Show:
+
+- Tasks completed this week.
+- Tasks still open.
+- Overdue work.
+- Exams approaching.
+- Study hours.
+- Revision progress.
+- Courses receiving little attention.
+
+Allow me to answer optional reflection questions:
+
+- What went well?
+- What was difficult?
+- What should I change next week?
+
+Generate a proposed next-week plan using existing tasks, exam dates, study availability, and estimated durations.
+
+The plan must be editable before it creates calendar events or tasks.
+
+Do not assume I can study for the same number of hours every day.
+
+---
+
+## 16. SETTINGS AND DATA MANAGEMENT
+
+Include settings for:
+
+- Theme.
+- Accent color.
+- Display preferences.
+- Time format.
+- First day of the week.
+- Study timer durations.
+- Weekly study targets.
+- Semester preferences.
+
+Use sensible defaults and keep settings synchronized across devices where appropriate.
+
+### Data backup
+
+Implement a reliable export and restore workflow.
+
+Export relevant user data into a versioned JSON backup file, including courses, semesters, tasks, events, exams, syllabus topics, revision schedules, sessions, notes, and preferences.
+
+Import must:
+
+- Validate the file structure.
+- Check supported backup versions.
+- Show a preview or confirmation.
+- Prevent accidental destructive replacement.
+- Handle malformed data safely.
+- Report success or failure clearly.
+
+Provide both full backup and restore functionality. If a merge-import mode is implemented, handle duplicate IDs explicitly.
+
+Never claim that a backup succeeded unless the file was actually created.
+
+---
+
+## 17. CROSS-DEVICE SYNCHRONIZATION
+
+This requirement is mandatory.
+
+My laptop and iPhone must access the same account and the same academic data.
+
+Implement cloud-backed synchronization using the selected database.
+
+Requirements:
+
+- Authenticated users see their own records on both devices.
+- Changes made on one device appear on the other.
+- Use stable record IDs.
+- Handle loading and synchronization errors.
+- Prevent duplicate writes from repeated clicks.
+- Handle simultaneous edits predictably.
+- Avoid overwriting newer server data with stale client data.
+- Use timestamps or version fields where appropriate.
+- Provide a visible synchronization status where useful.
+
+Do not tell me the app synchronizes merely because it is hosted online. Verify that the database is shared and that both clients use the same authenticated account.
+
+If offline support is enabled, explain which changes can be made offline and how conflicts are handled when connectivity returns.
+
+---
+
+## 18. PROGRESSIVE WEB APP AND IPHONE SUPPORT
+
+Make Study HQ installable as a PWA.
+
+Implement:
+
+- A valid web app manifest.
+- Appropriate app name and short name.
+- App icons in the required sizes.
+- Theme and background colors.
+- Standalone display mode.
+- A service worker.
+- An offline fallback page.
+- A sensible cache strategy.
+- A clear update strategy when a new version is deployed.
+
+Cache static application assets where appropriate. Do not cache private API responses or sensitive user data in a shared cache.
+
+The application must not pretend that every feature works offline. Clearly handle unavailable cloud features when disconnected.
+
+Use a secure HTTPS deployment.
+
+Ensure the application works in Safari on my iPhone 8 Plus and can be added to the Home Screen. Keep the interface compatible with the device's supported iOS and Safari capabilities.
+
+Avoid requiring Face ID, the newest browser APIs, or native-only functionality.
+
+---
+
+## 19. ACCESSIBILITY AND USABILITY
+
+Implement:
+
+- Semantic HTML.
+- Keyboard navigation.
+- Visible focus states.
+- Accessible labels for controls.
+- Sufficient color contrast.
+- Error messages associated with their inputs.
+- Confirmation for destructive actions.
+- Loading indicators for asynchronous operations.
+- Empty states with useful next actions.
+- Responsive layouts without horizontal overflow.
+- Clear success messages after saving.
+
+Use consistent terminology throughout the application.
+
+Avoid fake buttons, placeholder links, decorative controls that appear interactive, and buttons that do nothing.
+
+Do not use alert boxes as the primary interface for every action.
+
+---
+
+## 20. DATABASE DESIGN AND SECURITY
+
+Design a clear data model for:
+
+- Users and preferences.
+- Semesters.
+- Courses.
+- Tasks and subtasks.
+- Calendar events.
+- Exams.
+- Exam topics.
+- Revision records.
+- Focus sessions.
+- Notes.
+- Tags and relationships where necessary.
+
+Every private record must have a clear owner.
+
+Create appropriate indexes for queries that require them.
+
+Implement database operations using reusable functions or service modules rather than scattering database code throughout the UI.
+
+Validate input both in the application and at the appropriate trusted backend boundary.
+
+Configure restrictive database security rules. Test that unauthenticated users cannot access private records and that authenticated users cannot access another user's data.
+
+Avoid unnecessary duplication of the same information across collections. For relationships, use stable IDs and define how deletion or archiving affects related records.
+
+Use transactions or atomic updates where necessary to prevent inconsistent data.
+
+---
+
+## 21. TESTING AND VERIFICATION
+
+Do not consider the application finished just because it compiles or looks correct.
+
+Implement and run appropriate tests.
+
+### Required functional tests
+
+1. Create an account and sign in.
+2. Sign out and sign in again.
+3. Create, edit, complete, and delete a task.
+4. Reload the page and verify saved tasks remain.
+5. Create a course and associate a task with it.
+6. Create an exam and add syllabus topics.
+7. Change a topic's status and verify the calculated progress.
+8. Create and edit calendar events.
+9. Verify upcoming deadlines appear on the dashboard.
+10. Run and complete a focus session and verify the study time.
+11. Create, edit, search, and delete a note.
+12. Export a backup and import it into a test state.
+13. Change the theme and verify the preference persists.
+14. Test an empty account with no records.
+15. Test overdue and past exam dates.
+16. Test invalid inputs and failed network requests.
+17. Verify that data created on one device appears on another using the same account.
+18. Verify that one account cannot access another account's private data.
+19. Test mobile navigation, forms, and calendar interactions at iPhone-sized widths.
+20. Verify that the deployed PWA can be installed and launched from the Home Screen.
+
+Use automated tests where practical. Manually verify workflows that require actual authentication, deployment, or a physical device.
+
+Do not claim a test passed unless it was actually executed. If a step requires my credentials, Firebase setup, or access to my physical iPhone, clearly identify that as a remaining manual verification step.
+
+Fix all discovered build errors and critical functional bugs before finishing.
+
+---
+
+## 22. CODE QUALITY AND SOURCE CODE DELIVERY
+
+Keep the project easy for me to continue developing in VS Code.
+
+Use a sensible structure, for example:
+
+- `src/components/`
+- `src/pages/`
+- `src/features/tasks/`
+- `src/features/calendar/`
+- `src/features/courses/`
+- `src/features/exams/`
+- `src/features/revision/`
+- `src/features/focus/`
+- `src/features/notes/`
+- `src/features/analytics/`
+- `src/lib/`
+- `src/services/`
+- `src/hooks/`
+- `src/types/`
+- `public/`
+- `tests/`
+
+Adapt this structure to the selected framework when appropriate.
+
+Include:
+
+- All source files.
+- Dependency and build configuration files.
+- Database configuration and security rules.
+- PWA assets and configuration.
+- Environment variable examples with placeholders, never real secrets.
+- A `.gitignore`.
+- A complete README.
+- Setup and run instructions.
+- Firebase setup instructions.
+- Deployment instructions.
+- Backup and restore instructions.
+- A list of implemented features.
+- A list of limitations or remaining manual setup steps.
+
+The app must be runnable from the source code, not only inside the AI tool's preview.
+
+Do not omit files and replace them with comments such as “implement this later.” Do not use fake data as the production database. Sample data may be included only as an optional demo that I can remove.
+
+---
+
+## 23. IMPLEMENTATION PRIORITIES
+
+Build in this order while keeping the project runnable.
+
+Phase 1:
+- Project setup.
+- Responsive layout.
+- Authentication.
+- Cloud database.
+- Secure user data access.
+- Dashboard.
+- Courses.
+- Tasks.
+- Calendar.
+- Exams.
+
+Phase 2:
+- Exam syllabus checklists.
+- Revision engine.
+- Focus room.
+- Knowledge vault.
+- Analytics.
+- Weekly reset.
+
+Phase 3:
+- PWA installation.
+- Mobile refinements.
+- Backup and restore.
+- Security checks.
+- Automated tests.
+- Deployment documentation.
+
+These are implementation phases, not permission to stop after Phase 1. Complete all phases if the environment permits. If output or execution limits prevent completing everything in one pass, preserve the existing working project, clearly report what remains, and continue implementing the next phase in subsequent steps.
+
+Do not rewrite working components unnecessarily during later phases.
+
+---
+
+## 24. DEFINITION OF DONE
+
+The application is complete only when:
+
+- The main navigation works.
+- Every advertised core feature has a functional implementation.
+- CRUD operations persist correctly.
+- The database is connected and secured.
+- Authentication and access controls work.
+- Calculations use actual saved data.
+- The dashboard reflects changes.
+- Cross-device synchronization is implemented.
+- The app is responsive on desktop and iPhone-sized screens.
+- The PWA configuration is present.
+- Backup and restore work.
+- Critical automated tests have been executed.
+- Build errors and critical bugs have been addressed.
+- The source code and setup documentation are complete.
+
+Start building the application now.
+
+First inspect the available development environment and configure the architecture. Then implement the project, run it, test it, and fix errors. Do not return only a design proposal or a list of instructions.
+
+When you finish, provide a concise report describing what is implemented, which tests actually passed, what needs manual configuration, how to run the source code in VS Code, and how to deploy it so I can use it on my laptop and iPhone 8 Plus.
+
+Be honest about anything that has not been tested or cannot be completed from your environment.

@@ -1,0 +1,511 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Root non-PII user account marker document.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "role": { "type": "string", "enum": ["student"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII record for the authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Synchronized display, timer, calendar, and academic preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "themeMode": { "type": "string", "enum": ["dark", "light", "system"] },
+        "accentColor": { "type": "string", "enum": ["amber", "violet", "teal", "sage"] },
+        "timeFormat": { "type": "string", "enum": ["12h", "24h"] },
+        "firstDayOfWeek": { "type": "string", "enum": ["sunday", "monday"] },
+        "focusMinutes": { "type": "number" },
+        "shortBreakMinutes": { "type": "number" },
+        "longBreakMinutes": { "type": "number" },
+        "weeklyStudyTargetMinutes": { "type": "number" },
+        "activeSemesterId": { "type": "string", "maxLength": 128 },
+        "compactDensity": { "type": "boolean" },
+        "defaultCalendarView": { "type": "string", "enum": ["day", "week", "month", "year", "agenda"] },
+        "calendarStartHour": { "type": "number" },
+        "calendarEndHour": { "type": "number" },
+        "pomodoroCyclesBeforeLongBreak": { "type": "number" },
+        "pomodoroAutoTransition": { "type": "boolean" },
+        "defaultReminderMinutes": { "type": "number" },
+        "browserNotificationsEnabled": { "type": "boolean" },
+        "assistantName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "language": { "type": "string", "enum": ["en", "ar", "ckb"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "themeMode",
+        "accentColor",
+        "timeFormat",
+        "firstDayOfWeek",
+        "focusMinutes",
+        "shortBreakMinutes",
+        "longBreakMinutes",
+        "weeklyStudyTargetMinutes",
+        "activeSemesterId",
+        "compactDensity",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserCalendar": {
+      "title": "UserCalendar",
+      "description": "User-managed calendar layer (e.g. University, Study Sessions, Personal).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 400 },
+        "color": { "type": "string", "enum": ["amber", "violet", "teal", "sage", "blue", "rose", "orange", "slate"] },
+        "customColor": { "type": "string", "maxLength": 7 },
+        "colorStyle": { "type": "string", "enum": ["tinted", "bold"] },
+        "visible": { "type": "boolean" },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "description", "color", "visible", "isDefault", "createdAt", "updatedAt"]
+    },
+    "Semester": {
+      "title": "Semester",
+      "description": "Academic term grouping courses.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "academicYear": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "startDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "endDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "academicYear", "startDate", "endDate", "status", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "University course associated with a semester.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "semesterId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "code": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "instructor": { "type": "string", "maxLength": 120 },
+        "credits": { "type": "number" },
+        "description": { "type": "string", "maxLength": 1500 },
+        "color": { "type": "string", "enum": ["amber", "violet", "teal", "sage", "blue", "rose"] },
+        "status": { "type": "string", "enum": ["active", "completed", "dropped"] },
+        "targetGrade": { "type": "string", "maxLength": 20 },
+        "manualProgressOverride": { "type": "number" },
+        "useManualProgress": { "type": "boolean" },
+        "assessments": { "type": "array" },
+        "materials": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "semesterId",
+        "name",
+        "code",
+        "instructor",
+        "credits",
+        "description",
+        "color",
+        "status",
+        "targetGrade",
+        "manualProgressOverride",
+        "useManualProgress",
+        "assessments",
+        "materials",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Academic task, assignment, or study action.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "examId": { "type": "string", "maxLength": 128 },
+        "examTopicId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "enum": ["assignment", "reading", "lab", "project", "revision", "exam_prep", "admin"] },
+        "dueDate": { "type": "string", "maxLength": 10 },
+        "dueTime": { "type": "string", "maxLength": 5 },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "status": { "type": "string", "enum": ["not_started", "in_progress", "completed"] },
+        "estimatedMinutes": { "type": "number" },
+        "actualMinutes": { "type": "number" },
+        "energyRequired": { "type": "string", "enum": ["low", "medium", "high"] },
+        "subtasks": { "type": "array" },
+        "tags": { "type": "array" },
+        "recurrence": { "type": "string", "enum": ["none", "daily", "weekly", "biweekly"] },
+        "referenceLink": { "type": "string", "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "completedAt": { "type": "string", "maxLength": 40 },
+        "sourcePlanKey": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "description",
+        "courseId",
+        "examId",
+        "examTopicId",
+        "category",
+        "dueDate",
+        "dueTime",
+        "priority",
+        "status",
+        "estimatedMinutes",
+        "actualMinutes",
+        "energyRequired",
+        "subtasks",
+        "tags",
+        "recurrence",
+        "referenceLink",
+        "notes",
+        "completedAt",
+        "sourcePlanKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "User-entered class, exam, deadline, or study event.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "endDate": { "type": "string", "maxLength": 10 },
+        "startTime": { "type": "string", "maxLength": 5 },
+        "endTime": { "type": "string", "maxLength": 5 },
+        "allDay": { "type": "boolean" },
+        "eventType": { "type": "string", "enum": ["class", "exam", "deadline", "study_session", "personal", "other"] },
+        "calendarId": { "type": "string", "maxLength": 128 },
+        "color": { "type": "string", "enum": ["", "amber", "violet", "teal", "sage", "blue", "rose", "orange", "slate"] },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "linkedTaskId": { "type": "string", "maxLength": 128 },
+        "location": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "reminderMinutes": { "type": "number" },
+        "recurrence": { "type": "string", "enum": ["none", "daily", "weekly", "biweekly", "monthly", "custom"] },
+        "recurrenceUntil": { "type": "string", "maxLength": 10 },
+        "recurrenceInterval": { "type": "number" },
+        "recurrenceWeekdays": { "type": "array" },
+        "excludedDates": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "date",
+        "startTime",
+        "endTime",
+        "eventType",
+        "courseId",
+        "location",
+        "notes",
+        "recurrence",
+        "recurrenceUntil",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Exam preparation record linked to a course.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "time": { "type": "string", "maxLength": 5 },
+        "examType": { "type": "string", "enum": ["midterm", "final", "quiz", "practical", "oral", "other"] },
+        "totalMarks": { "type": "number" },
+        "targetMarks": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["upcoming", "completed", "missed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "courseId",
+        "date",
+        "time",
+        "examType",
+        "totalMarks",
+        "targetMarks",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamTopic": {
+      "title": "ExamTopic",
+      "description": "Syllabus topic inside an exam preparation workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "examId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["not_started", "learning", "needs_review", "confident"] },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "estimatedMinutes": { "type": "number" },
+        "actualMinutes": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "examId",
+        "courseId",
+        "name",
+        "description",
+        "status",
+        "difficulty",
+        "estimatedMinutes",
+        "actualMinutes",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RevisionItem": {
+      "title": "RevisionItem",
+      "description": "Spaced repetition topic item using deterministic SM-2 scheduling.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "prompt": { "type": "string", "maxLength": 2000 },
+        "answerNotes": { "type": "string", "maxLength": 4000 },
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "examId": { "type": "string", "maxLength": 128 },
+        "examTopicId": { "type": "string", "maxLength": 128 },
+        "lastReviewedDate": { "type": "string", "maxLength": 10 },
+        "nextReviewDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "reviewCount": { "type": "number" },
+        "intervalDays": { "type": "number" },
+        "easeFactor": { "type": "number" },
+        "difficultCount": { "type": "number" },
+        "confidenceRating": { "type": "string", "enum": ["learning", "familiar", "confident"] },
+        "history": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "prompt",
+        "answerNotes",
+        "courseId",
+        "examId",
+        "examTopicId",
+        "lastReviewedDate",
+        "nextReviewDate",
+        "reviewCount",
+        "intervalDays",
+        "easeFactor",
+        "difficultCount",
+        "confidenceRating",
+        "history",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Completed study or break timer log.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "startTime": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "endTime": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "localDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "durationMinutes": { "type": "number" },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "taskId": { "type": "string", "maxLength": 128 },
+        "examTopicId": { "type": "string", "maxLength": 128 },
+        "sessionType": { "type": "string", "enum": ["focus", "short_break", "long_break", "custom"] },
+        "timerMode": { "type": "string", "enum": ["pomodoro", "countdown", "stopwatch"] },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "startTime",
+        "endTime",
+        "localDate",
+        "durationMinutes",
+        "courseId",
+        "taskId",
+        "examTopicId",
+        "sessionType",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "Personal study note in the Knowledge Vault.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "content": { "type": "string", "maxLength": 20000 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "examTopicId": { "type": "string", "maxLength": 128 },
+        "linkedTaskIds": { "type": "array" },
+        "linkedRevisionIds": { "type": "array" },
+        "tags": { "type": "array" },
+        "referenceUrls": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "content",
+        "courseId",
+        "examTopicId",
+        "linkedTaskIds",
+        "linkedRevisionIds",
+        "tags",
+        "referenceUrls",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WeeklyReflection": {
+      "title": "WeeklyReflection",
+      "description": "Weekly Reset reflection entry keyed by week start date.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "weekStart": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "wentWell": { "type": "string", "maxLength": 3000 },
+        "wasDifficult": { "type": "string", "maxLength": 3000 },
+        "changeNextWeek": { "type": "string", "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "weekStart", "wentWell", "wasDifficult", "changeNextWeek", "createdAt", "updatedAt"]
+    },
+    "AiConversation": {
+      "title": "AiConversation",
+      "description": "Persistent AI Assistant conversation history and action proposals owned by the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "messages", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User root profile document without PII."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII document for user email and display name."
+    },
+    "/users/{userId}/preferences/{docId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "User application settings and theme preferences."
+    },
+    "/semesters/{semesterId}": {
+      "schema": { "$ref": "#/entities/Semester" },
+      "description": "Academic semesters owned by the user."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Courses belonging to a user's semester."
+    },
+    "/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Tasks and assignments owned by the user."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/CalendarEvent" },
+      "description": "Calendar events owned by the user."
+    },
+    "/calendars/{calendarId}": {
+      "schema": { "$ref": "#/entities/UserCalendar" },
+      "description": "User-managed calendar layers owned by the user."
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Exams belonging to the user's courses."
+    },
+    "/examTopics/{topicId}": {
+      "schema": { "$ref": "#/entities/ExamTopic" },
+      "description": "Syllabus checklist topics linked to an exam."
+    },
+    "/revisionItems/{revisionId}": {
+      "schema": { "$ref": "#/entities/RevisionItem" },
+      "description": "Spaced repetition items linked to courses and optional exams."
+    },
+    "/focusSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FocusSession" },
+      "description": "Completed focus timer sessions."
+    },
+    "/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/Note" },
+      "description": "Knowledge Vault notes owned by the user."
+    },
+    "/weeklyReflections/{reflectionId}": {
+      "schema": { "$ref": "#/entities/WeeklyReflection" },
+      "description": "Weekly Reset reflections owned by the user."
+    },
+    "/aiConversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/AiConversation" },
+      "description": "Persistent AI Assistant conversations owned by the user."
+    }
+  }
+}

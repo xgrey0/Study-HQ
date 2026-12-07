@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" class="dark" data-accent="amber">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Study HQ — Personal Academic Command Center</title>
+    <meta
+      name="description"
+      content="Personal Academic Command Center for university courses, exams, assignments, spaced repetition, focus sessions, and study notes."
+    />
+    <meta property="og:title" content="Study HQ — Personal Academic Command Center" />
+    <meta
+      property="og:description"
+      content="Personal Academic Command Center for university courses, exams, assignments, spaced repetition, focus sessions, and study notes."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#111110" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Study HQ" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('studyhq-theme') || 'dark';
+          var accent = localStorage.getItem('studyhq-accent') || 'amber';
+          var lang = localStorage.getItem('studyhq-lang') || 'en';
+          if (lang !== 'en' && lang !== 'ar' && lang !== 'ckb') lang = 'en';
+          var dir = lang === 'ar' || lang === 'ckb' ? 'rtl' : 'ltr';
+          var resolved =
+            mode === 'system'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+              : mode;
+          var root = document.documentElement;
+          root.classList.remove('dark', 'light');
+          root.classList.add(resolved === 'light' ? 'light' : 'dark');
+          root.setAttribute('data-accent', accent);
+          root.setAttribute('lang', lang);
+          root.setAttribute('dir', dir);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', resolved === 'light' ? '#F6F4EF' : '#111110');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

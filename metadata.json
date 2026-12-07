@@ -1,0 +1,6 @@
+{
+  "name": "Study HQ",
+  "description": "Personal Academic Command Center for university courses, exams, assignments, spaced repetition, focus sessions, and study notes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
